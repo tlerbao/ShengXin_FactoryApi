@@ -1,0 +1,2 @@
+- 控制器无需实现基本 CURD 方法，通过 `Resource` Trait 实现
+- Entity 类名与 Model 类名一致，如 `User`、`Brand`，无后缀

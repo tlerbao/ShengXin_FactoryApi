@@ -1,0 +1,1010 @@
+{
+    "openapi": "3.0.0",
+    "info": {
+        "title": "晟鑫 SCRM Admin API",
+        "description": "晟鑫 SCRM 后台管理系统 API 接口文档",
+        "version": "1.0.0"
+    },
+    "servers": [
+        {
+            "url": "http://shengxin.test",
+            "description": "开发环境"
+        },
+        {
+            "url": "https://tlsxkj.com.com",
+            "description": "生产环境"
+        }
+    ],
+    "paths": {
+        "/brand": {
+            "get": {
+                "tags": [
+                    "Permission/Brand"
+                ],
+                "summary": "获取品牌列表",
+                "description": "获取品牌的分页列表",
+                "operationId": "2373ee253c27335118cf15c2ef6d623f",
+                "parameters": [
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "description": "页码",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    },
+                    {
+                        "name": "limit",
+                        "in": "query",
+                        "description": "每页数量",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "example": 15
+                        }
+                    },
+                    {
+                        "name": "brand_name",
+                        "in": "query",
+                        "description": "品牌名称（搜索）",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "example": "苹果"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "成功返回品牌列表",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "code": {
+                                            "type": "integer",
+                                            "example": 200
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "操作成功"
+                                        },
+                                        "total": {
+                                            "type": "integer",
+                                            "example": 100
+                                        },
+                                        "limit": {
+                                            "type": "integer",
+                                            "example": 15
+                                        },
+                                        "data": {
+                                            "properties": {
+                                                "items": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "properties": {
+                                                            "id": {
+                                                                "type": "integer",
+                                                                "example": 1
+                                                            },
+                                                            "brand_name": {
+                                                                "type": "string",
+                                                                "example": "苹果"
+                                                            },
+                                                            "logo": {
+                                                                "type": "string",
+                                                                "example": "https://example.com/logo.png"
+                                                            },
+                                                            "sort": {
+                                                                "type": "integer",
+                                                                "example": 100
+                                                            },
+                                                            "description": {
+                                                                "type": "string",
+                                                                "example": "知名科技品牌"
+                                                            },
+                                                            "status": {
+                                                                "type": "integer",
+                                                                "example": 1
+                                                            },
+                                                            "created_at": {
+                                                                "type": "string",
+                                                                "example": "2025-01-08 12:00:00"
+                                                            },
+                                                            "updated_at": {
+                                                                "type": "string",
+                                                                "example": "2025-01-08 12:00:00"
+                                                            }
+                                                        },
+                                                        "type": "object"
+                                                    }
+                                                },
+                                                "total": {
+                                                    "type": "integer",
+                                                    "example": 100
+                                                },
+                                                "limit": {
+                                                    "type": "integer",
+                                                    "example": 15
+                                                }
+                                            },
+                                            "type": "object"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            },
+            "post": {
+                "tags": [
+                    "Permission/Brand"
+                ],
+                "summary": "创建品牌",
+                "description": "创建一个新的品牌",
+                "operationId": "c3cabcfe5e0dad831c1abdaeaf11c073",
+                "requestBody": {
+                    "description": "品牌数据",
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "brand_name"
+                                ],
+                                "properties": {
+                                    "brand_name": {
+                                        "description": "品牌名称",
+                                        "type": "string",
+                                        "example": "苹果"
+                                    },
+                                    "logo": {
+                                        "description": "品牌Logo",
+                                        "type": "string",
+                                        "example": "https://example.com/logo.png"
+                                    },
+                                    "sort": {
+                                        "description": "排序",
+                                        "type": "integer",
+                                        "example": 100
+                                    },
+                                    "description": {
+                                        "description": "品牌描述",
+                                        "type": "string",
+                                        "example": "知名科技品牌"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "创建成功",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "code": {
+                                            "type": "integer",
+                                            "example": 200
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "操作成功"
+                                        },
+                                        "data": {
+                                            "type": "object"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/brand/{id}": {
+            "get": {
+                "tags": [
+                    "Permission/Brand"
+                ],
+                "summary": "获取单个品牌",
+                "description": "根据ID获取指定品牌的详细信息",
+                "operationId": "adc69e54a483d373618b01705a920264",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "品牌ID",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "成功返回品牌信息",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "code": {
+                                            "type": "integer",
+                                            "example": 200
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "操作成功"
+                                        },
+                                        "data": {
+                                            "type": "object"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            },
+            "put": {
+                "tags": [
+                    "Permission/Brand"
+                ],
+                "summary": "更新品牌",
+                "description": "根据ID更新指定品牌",
+                "operationId": "1985c8cfa524c7a059fcc749817e920c",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "品牌ID",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "description": "更新的品牌数据",
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "brand_name": {
+                                        "description": "品牌名称",
+                                        "type": "string",
+                                        "example": "苹果科技"
+                                    },
+                                    "logo": {
+                                        "description": "品牌Logo",
+                                        "type": "string",
+                                        "example": "https://example.com/new-logo.png"
+                                    },
+                                    "sort": {
+                                        "description": "排序",
+                                        "type": "integer",
+                                        "example": 200
+                                    },
+                                    "description": {
+                                        "description": "品牌描述",
+                                        "type": "string",
+                                        "example": "更新后的品牌描述"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "更新成功",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "code": {
+                                            "type": "integer",
+                                            "example": 200
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "操作成功"
+                                        },
+                                        "data": {
+                                            "type": "object"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            },
+            "delete": {
+                "tags": [
+                    "Permission/Brand"
+                ],
+                "summary": "删除品牌",
+                "description": "根据ID删除指定品牌",
+                "operationId": "598aceba79b8d4c5f548aaa1ecfed084",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "品牌ID",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "删除成功",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "code": {
+                                            "type": "integer",
+                                            "example": 200
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "操作成功"
+                                        },
+                                        "data": {
+                                            "type": "object"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/brand/batch": {
+            "delete": {
+                "tags": [
+                    "Permission/Brand"
+                ],
+                "summary": "批量删除品牌",
+                "description": "根据ID数组批量删除品牌",
+                "operationId": "022db19d9d89c4616caa2d2cc54c2bb8",
+                "requestBody": {
+                    "description": "要删除的品牌ID数组",
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "ids": {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "integer"
+                                        },
+                                        "example": [
+                                            1,
+                                            2,
+                                            3
+                                        ]
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "批量删除成功",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "code": {
+                                            "type": "integer",
+                                            "example": 200
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "操作成功"
+                                        },
+                                        "data": {
+                                            "type": "object"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/brand/{id}/toggle": {
+            "patch": {
+                "tags": [
+                    "Permission/Brand"
+                ],
+                "summary": "切换品牌状态",
+                "description": "切换指定品牌的启用/禁用状态",
+                "operationId": "78780e2e22f41dc665371dbe31d44f3d",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "品牌ID",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "状态切换成功",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "code": {
+                                            "type": "integer",
+                                            "example": 200
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "操作成功"
+                                        },
+                                        "data": {
+                                            "type": "object"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/department": {
+            "get": {
+                "tags": [
+                    "Permission/Department"
+                ],
+                "summary": "获取部门列表",
+                "description": "获取部门的分页列表",
+                "operationId": "f45125862b08a0e432f397c250685079",
+                "parameters": [
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "description": "页码",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    },
+                    {
+                        "name": "limit",
+                        "in": "query",
+                        "description": "每页数量",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "example": 15
+                        }
+                    },
+                    {
+                        "name": "department_name",
+                        "in": "query",
+                        "description": "部门名称（搜索）",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "example": "技术部"
+                        }
+                    },
+                    {
+                        "name": "principal",
+                        "in": "query",
+                        "description": "负责人（搜索）",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "example": "张三"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "成功返回部门列表",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "code": {
+                                            "type": "integer",
+                                            "example": 200
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "操作成功"
+                                        },
+                                        "total": {
+                                            "type": "integer",
+                                            "example": 50
+                                        },
+                                        "limit": {
+                                            "type": "integer",
+                                            "example": 15
+                                        },
+                                        "data": {
+                                            "properties": {
+                                                "items": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "properties": {
+                                                            "id": {
+                                                                "type": "integer",
+                                                                "example": 1
+                                                            },
+                                                            "department_name": {
+                                                                "type": "string",
+                                                                "example": "技术部"
+                                                            },
+                                                            "parent_id": {
+                                                                "type": "integer",
+                                                                "example": 0
+                                                            },
+                                                            "principal": {
+                                                                "type": "string",
+                                                                "example": "张三"
+                                                            },
+                                                            "mobile": {
+                                                                "type": "string",
+                                                                "example": "13800138000"
+                                                            },
+                                                            "email": {
+                                                                "type": "string",
+                                                                "example": "tech@company.com"
+                                                            },
+                                                            "status": {
+                                                                "type": "integer",
+                                                                "example": 1
+                                                            },
+                                                            "sort": {
+                                                                "type": "integer",
+                                                                "example": 100
+                                                            },
+                                                            "is_shop": {
+                                                                "type": "integer",
+                                                                "example": 1
+                                                            },
+                                                            "brand_id": {
+                                                                "type": "integer",
+                                                                "example": 1
+                                                            },
+                                                            "created_at": {
+                                                                "type": "string",
+                                                                "example": "2025-01-08 12:00:00"
+                                                            },
+                                                            "updated_at": {
+                                                                "type": "string",
+                                                                "example": "2025-01-08 12:00:00"
+                                                            }
+                                                        },
+                                                        "type": "object"
+                                                    }
+                                                },
+                                                "total": {
+                                                    "type": "integer",
+                                                    "example": 50
+                                                },
+                                                "limit": {
+                                                    "type": "integer",
+                                                    "example": 15
+                                                }
+                                            },
+                                            "type": "object"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            },
+            "post": {
+                "tags": [
+                    "Permission/Department"
+                ],
+                "summary": "创建部门",
+                "description": "创建一个新的部门",
+                "operationId": "925cf7210cc8b11a22362a1d61201918",
+                "requestBody": {
+                    "description": "部门数据",
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "department_name",
+                                    "principal"
+                                ],
+                                "properties": {
+                                    "department_name": {
+                                        "description": "部门名称",
+                                        "type": "string",
+                                        "example": "技术部"
+                                    },
+                                    "parent_id": {
+                                        "description": "父级部门ID",
+                                        "type": "integer",
+                                        "example": 0
+                                    },
+                                    "principal": {
+                                        "description": "负责人",
+                                        "type": "string",
+                                        "example": "张三"
+                                    },
+                                    "mobile": {
+                                        "description": "联系电话",
+                                        "type": "string",
+                                        "example": "13800138000"
+                                    },
+                                    "email": {
+                                        "description": "联系邮箱",
+                                        "type": "string",
+                                        "example": "tech@company.com"
+                                    },
+                                    "status": {
+                                        "description": "状态：1=正常，2=停用",
+                                        "type": "integer",
+                                        "example": 1
+                                    },
+                                    "sort": {
+                                        "description": "排序",
+                                        "type": "integer",
+                                        "example": 100
+                                    },
+                                    "is_shop": {
+                                        "description": "是否店面：1=是，0=否",
+                                        "type": "integer",
+                                        "example": 1
+                                    },
+                                    "brand_id": {
+                                        "description": "品牌ID",
+                                        "type": "integer",
+                                        "example": 1
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "创建成功",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "code": {
+                                            "type": "integer",
+                                            "example": 200
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "操作成功"
+                                        },
+                                        "data": {
+                                            "type": "object"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/department/{id}": {
+            "get": {
+                "tags": [
+                    "Permission/Department"
+                ],
+                "summary": "获取单个部门",
+                "description": "根据ID获取指定部门的详细信息",
+                "operationId": "3950354dcfbbe5805648babe5339d9e5",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "部门ID",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "成功返回部门信息",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "code": {
+                                            "type": "integer",
+                                            "example": 200
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "操作成功"
+                                        },
+                                        "data": {
+                                            "type": "object"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            },
+            "put": {
+                "tags": [
+                    "Permission/Department"
+                ],
+                "summary": "更新部门",
+                "description": "根据ID更新指定部门",
+                "operationId": "cebc4065bcb47de142d74d02d2806452",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "部门ID",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "description": "更新的部门数据",
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "department_name": {
+                                        "description": "部门名称",
+                                        "type": "string",
+                                        "example": "研发部"
+                                    },
+                                    "parent_id": {
+                                        "description": "父级部门ID",
+                                        "type": "integer",
+                                        "example": 0
+                                    },
+                                    "principal": {
+                                        "description": "负责人",
+                                        "type": "string",
+                                        "example": "李四"
+                                    },
+                                    "mobile": {
+                                        "description": "联系电话",
+                                        "type": "string",
+                                        "example": "13900139000"
+                                    },
+                                    "email": {
+                                        "description": "联系邮箱",
+                                        "type": "string",
+                                        "example": "dev@company.com"
+                                    },
+                                    "status": {
+                                        "description": "状态：1=正常，2=停用",
+                                        "type": "integer",
+                                        "example": 1
+                                    },
+                                    "sort": {
+                                        "description": "排序",
+                                        "type": "integer",
+                                        "example": 200
+                                    },
+                                    "is_shop": {
+                                        "description": "是否店面：1=是，0=否",
+                                        "type": "integer",
+                                        "example": 0
+                                    },
+                                    "brand_id": {
+                                        "description": "品牌ID",
+                                        "type": "integer",
+                                        "example": 2
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "更新成功",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "code": {
+                                            "type": "integer",
+                                            "example": 200
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "操作成功"
+                                        },
+                                        "data": {
+                                            "type": "object"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            },
+            "delete": {
+                "tags": [
+                    "Permission/Department"
+                ],
+                "summary": "删除部门",
+                "description": "根据ID删除指定部门",
+                "operationId": "419e43d9706cecc288c761ea75308108",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "部门ID",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "删除成功",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "code": {
+                                            "type": "integer",
+                                            "example": 200
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "操作成功"
+                                        },
+                                        "data": {
+                                            "type": "object"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        }
+    },
+    "components": {
+        "securitySchemes": {
+            "bearerAuth": {
+                "type": "http",
+                "bearerFormat": "JWT",
+                "scheme": "bearer"
+            }
+        }
+    },
+    "tags": [
+        {
+            "name": "Permission/Brand",
+            "description": "权限管理 - 品牌管理"
+        },
+        {
+            "name": "Permission/Department",
+            "description": "权限管理 - 部门管理"
+        }
+    ]
+}

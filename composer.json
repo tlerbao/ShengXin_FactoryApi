@@ -1,0 +1,65 @@
+{
+    "name": "topthink/think",
+    "description": "the new thinkphp framework",
+    "type": "project",
+    "keywords": [
+        "framework",
+        "thinkphp",
+        "ORM"
+    ],
+    "homepage": "https://www.thinkphp.cn/",
+    "license": "Apache-2.0",
+    "authors": [
+        {
+            "name": "liu21st",
+            "email": "liu21st@gmail.com"
+        },
+        {
+            "name": "yunwuxin",
+            "email": "448901948@qq.com"
+        }
+    ],
+    "require": {
+        "php": ">=8.0.0",
+        "topthink/framework": "^8.0",
+        "topthink/think-orm": "^4.0",
+        "topthink/think-filesystem": "^2.0",
+        "thans/tp-jwt-auth": "^2.2",
+        "overtrue/flysystem-cos": "^3.0",
+        "topthink/think-migration": "^3.1",
+        "iidestiny/flysystem-oss": "^2.7",
+        "overtrue/flysystem-qiniu": "^1.0",
+        "qcloud_sts/qcloud-sts-sdk": "^3.0",
+        "dragonmantank/cron-expression": "^3.4",
+        "symfony/process": "^7.3",
+        "nesbot/carbon": "^2.73",
+        "orisai/cron-expression-explainer": "^1.1",
+        "nette/php-generator": "^4.2",
+        "league/plates": "^3.6",
+        "doctrine/dbal": "^4.3",
+        "zircote/swagger-php": "^5.3",
+        "overtrue/easy-sms": "^3.2"
+    },
+    "require-dev": {
+        "topthink/think-dumper": "^1.0",
+        "topthink/think-trace": "^1.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "app\\": "app"
+        },
+        "psr-0": {
+            "": "extend/"
+        }
+    },
+    "config": {
+        "preferred-install": "dist"
+    },
+    "scripts": {
+        "post-autoload-dump": [
+            "@php think service:discover",
+            "@php think vendor:publish"
+        ]
+    },
+    "minimum-stability": "stable"
+}
